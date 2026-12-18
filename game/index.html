@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a lantern-spirit card battler</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="felt"></div>
+  <div id="embers"></div>
+
+  <!-- ======= duel table ======= -->
+  <main id="table" class="hidden">
+    <section id="playfield">
+      <header id="foe-bar" class="hero-bar"></header>
+      <div id="foe-hand" class="hand-row foe"></div>
+      <div id="foe-board" class="board-row"></div>
+      <div id="midline">
+        <span id="turn-banner">Your turn</span>
+        <span id="mid-hint">Click a card to play it · click a ready spirit, then a target</span>
+      </div>
+      <div id="my-board" class="board-row"></div>
+      <div id="my-hand" class="hand-row mine"></div>
+      <footer id="my-bar" class="hero-bar"></footer>
+    </section>
+    <aside id="sidebar">
+      <div id="brand">EMBERFALL<br><span>DUELS</span></div>
+      <div id="ladder"></div>
+      <button id="end-turn">End Turn <kbd>Space</kbd></button>
+      <div id="log-title">Duel log</div>
+      <div id="log"></div>
+      <div id="keys">
+        <div><kbd>1</kbd>–<kbd>7</kbd> play card</div>
+        <div><kbd>Space</kbd> end turn</div>
+        <div><kbd>M</kbd> mute · <kbd>R</kbd> restart</div>
+        <div><kbd>H</kbd> how to play</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======= title ======= -->
+  <section id="title-screen">
+    <div class="title-lanterns" aria-hidden="true">
+      <div class="lantern l1"></div><div class="lantern l2"></div>
+      <div class="lantern l3"></div><div class="lantern l4"></div>
+      <div class="lantern l5"></div>
+    </div>
+    <p class="title-kicker">THE LANTERN SPIRITS ARE RESTLESS</p>
+    <h1>EMBERFALL<br><span>DUELS</span></h1>
+    <p class="title-sub">A card battler of drifting flames. Summon spirits, guard your
+      lantern, and snuff your rival's light before they snuff yours.</p>
+    <div id="title-cards"></div>
+    <div id="opponent-pick"></div>
+    <button id="start-btn">Light the Lanterns — Duel!</button>
+    <p class="title-help">Mouse + keyboard · <kbd>1</kbd>–<kbd>7</kbd> play · <kbd>Space</kbd> end turn · <kbd>H</kbd> rules</p>
+  </section>
+
+  <!-- ======= end screens ======= -->
+  <section id="end-screen" class="hidden">
+    <div id="end-card">
+      <p id="end-kicker">THE LAST EMBER SETTLES</p>
+      <h2 id="end-title">Victory!</h2>
+      <div id="end-art"></div>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <div id="end-buttons">
+        <button id="next-btn">Next Opponent</button>
+        <button id="rematch-btn">Rematch</button>
+        <button id="menu-btn">Title Screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= help ======= -->
+  <section id="help" class="hidden">
+    <div id="help-card">
+      <h2>How to duel</h2>
+      <ul>
+        <li>Both lantern-keepers start at <b>30 life</b>. Reduce your rival to 0.</li>
+        <li>Each turn your <b>mana</b> grows by 1 (max 10) and refills. Cards cost mana — the blue gem.</li>
+        <li>Spirits rest the turn they arrive, unless they have <b>Swift</b>. Click a glowing spirit, then a target.</li>
+        <li><b>Guard</b> spirits must be attacked first. Attackers and defenders deal damage to each other.</li>
+        <li>Spells strike at once: burn, heal, draw, or kindle your whole board.</li>
+        <li>Empty deck? Every draw burns you for growing <b>fatigue</b> damage. Finish fast!</li>
+        <li>Beat all three keepers on the ladder to become Emberfall Champion.</li>
+      </ul>
+      <button id="help-close">Back to the duel</button>
+    </div>
+  </section>
+
+  <div id="floaters"></div>
+  <div id="tooltip" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
